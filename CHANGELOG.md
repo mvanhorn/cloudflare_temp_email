@@ -14,6 +14,8 @@
 
 ### Bug Fixes
 
+- fix: |Webhook| 邮件缺少纯文本时，从 HTML 正文提取 Webhook 的 `parsedText`，使用已存邮件测试时也采用相同逻辑
+
 ### Improvements
 
 - refactor: |邮件解析| 将后端邮件解析提取为独立公共模块，保持解析行为和 WASM 切换方式不变

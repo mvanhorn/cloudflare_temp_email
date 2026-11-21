@@ -14,6 +14,8 @@
 
 ### Bug Fixes
 
+- fix: |Webhook| Use the HTML body for webhook `parsedText` when a message has no plain text, including when testing with stored mail
+
 ### Improvements
 
 - refactor: |Mail Parsing| Extract backend mail parsing into a shared module without changing parsing behavior or WASM selection

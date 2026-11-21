@@ -1,3 +1,4 @@
+import { webhookParsedText } from '../utils/html_to_text';
 import { Context } from "hono";
 import { CONSTANTS } from "../constants";
 import { WebhookSettings, RawMailRow } from "../models";
@@ -92,7 +93,7 @@ async function testWebhookSettings(c: Context<HonoCustomType>): Promise<Response
         to: "admin@test.com",
         subject: parsedEmail?.subject || "test subject",
         raw: raw || "test raw email",
-        parsedText: parsedEmail?.text || "test parsed text",
+        parsedText: webhookParsedText(parsedEmail, mailRow ? "" : "test parsed text"),
         parsedHtml: parsedEmail?.html || "test parsed html",
         aiExtract: null,
         aiExtractType: "",

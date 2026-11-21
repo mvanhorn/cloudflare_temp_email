@@ -1,3 +1,4 @@
+import { webhookParsedText } from './utils/html_to_text';
 import { Context } from 'hono';
 import { createAddressToken } from './address_auth';
 import { WorkerMailerOptions } from 'worker-mailer';
@@ -820,7 +821,7 @@ export async function triggerWebhook(
         to: address,
         subject: parsedEmail?.subject || "",
         raw: parsedEmailContext.rawEmail || "",
-        parsedText: parsedEmail?.text || "",
+        parsedText: webhookParsedText(parsedEmail),
         parsedHtml: parsedEmail?.html || "",
         aiExtract: usableAiExtract,
         aiExtractType: usableAiExtract?.type || "",
